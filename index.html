@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background:
+        linear-gradient(rgba(255,182,193,0.55), rgba(255,105,180,0.45)),
+        url("https://images.unsplash.com/photo-1509042239860-f550ce710b93");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255, 240, 245, 0.35);
+      backdrop-filter: blur(10px);
+      padding: 35px 25px;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 0 35px rgba(255, 182, 193, 0.9);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #7a003c;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ffd700, #ff69b4);
+      border: none;
+      padding: 12px 24px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #4b0030;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 105, 180, 1);
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 30px;
+      animation: floatUp 1.8s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-120px) scale(1.8);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" id="content">
+    <h1>Hey… can I ask you something important? 🥺💗</h1>
+    <button onclick="nextSlide()">Yes bby 💕</button>
+    <button onclick="nextSlide()">Ofc yes bby ✨</button>
+  </div>
+
+  <script>
+    const slides = [
+      "You make my bad days better 🩷✨",
+      "You make my smiles real 💕🌸",
+      "So I was wondering…… 🥺💫",
+      "Will you be mineee? 💍💖",
+      "Happy Propose Day bbyyy 💋💖"
+    ];
+
+    let index = 0;
+
+    function nextSlide() {
+      index++;
+      render();
+    }
+
+    function bloomHearts() {
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "20px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1800);
+      }
+    }
+
+    function sayYes() {
+      bloomHearts();
+      setTimeout(() => {
+        index++;
+        render();
+      }, 900);
+    }
+
+    function moveNo(btn) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function render() {
+      const content = document.getElementById("content");
+
+      if (index === 3) {
+        content.innerHTML = `
+          <h1>${slides[index]}</h1>
+          <button onclick="sayYes()">Yes 💖</button>
+          <button id="noBtn">No 🙈</button>
+        `;
+        const noBtn = document.getElementById("noBtn");
+        noBtn.addEventListener("mouseover", () => moveNo(noBtn));
+        noBtn.addEventListener("click", () => moveNo(noBtn));
+      } 
+      else if (index === 4) {
+        content.innerHTML = `<h1>${slides[index]}</h1>`;
+      } 
+      else {
+        content.innerHTML = `
+          <h1>${slides[index]}</h1>
+          <button onclick="nextSlide()">Next ➜</button>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
